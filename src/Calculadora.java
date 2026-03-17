@@ -6,33 +6,15 @@ public class Calculadora {
         String resposta;
 
         do {
-            double num1 = 0;
-            double num2 = 0;
-            double result;
-            String op;
+            double num1, num2, result;
 
-            System.out.println("Digite o primeiro numero:");
-            while (!input.hasNextDouble()) {
-                System.out.println("Entrada inválida. Por favor, digite um número:");
-                input.next();
-            }
+            System.out.println("Digite o primeiro número:");
             num1 = input.nextDouble();
 
-            do {
-                System.out.print("Digite a Operação(+, -, *, /): ");
-                op = input.next().trim();
-                if (op.length() != 1 || "+-*/".indexOf(op.charAt(0)) == -1) {
-                    System.out.println("Operação inválida. Tente novamente.");
-                }
-            } while (op.length() != 1 || "+-*/".indexOf(op.charAt(0)) == -1);
-            char operacao = op.charAt(0);
+            System.out.println("Digite a operação (+, -, *, /):");
+            char operacao = input.next().charAt(0);
 
-
-            System.out.println("Digite o segundo numero:");
-            while (!input.hasNextDouble()) {
-                System.out.println("Entrada inválida. Digite um número:");
-                input.next();
-            }
+            System.out.println("Digite o segundo número:");
             num2 = input.nextDouble();
 
             switch (operacao) {
@@ -53,21 +35,18 @@ public class Calculadora {
                         result = num1 / num2;
                         System.out.println("Resultado: " + result);
                     } else {
-                        System.out.println("Erro: Divisão por zero não é possível.");
+                        System.out.println("Erro: divisão por zero.");
                     }
                     break;
                 default:
                     System.out.println("Operação inválida.");
-                    break;
             }
 
-            System.out.print("Deseja realizar outra operação? (s/n): ");
-            resposta = input.next().trim();
+            System.out.println("Deseja continuar? (s/n):");
+            resposta = input.next();
 
         } while (resposta.equalsIgnoreCase("s"));
 
-        System.out.println("Obrigado por usar a calculadora!");
         input.close();
     }
 }
-
